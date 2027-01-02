@@ -1,11 +1,11 @@
 class Relay < Formula
   include Language::Python::Virtualenv
 
-  desc "Link two Codex or Claude Code chats in Herdr"
+  desc "Link two Codex or Claude Code chats in a Git checkout"
   homepage "https://github.com/umeirelles/relay"
-  url "https://github.com/umeirelles/relay/archive/589aa716a2a23622172107f1f5d4bc97e4a8112d.tar.gz"
-  version "0.5.1"
-  sha256 "24c38bf9d8d705b20819846d48920926ca74e604209daa5bbcc90acf0577ba77"
+  url "https://github.com/umeirelles/relay/archive/5a561671a4f96818f5d3c372b7162211630cd121.tar.gz"
+  version "0.6.0"
+  sha256 "b4c6374b3c6ccc4a74f94538f8312a2d13ea766eac68437108a4aeca2e639cd2"
 
   depends_on "git"
   depends_on "python@3.15"
@@ -24,11 +24,12 @@ class Relay < Formula
 
   def caveats
     <<~EOS
-      Run relay in a Git checkout with two Codex or Claude Code chats in Herdr.
-      Pick the reviewer first, then the implementer.
+      Open two Codex or Claude Code chats at the same Git project root.
+      Run relay in a third terminal. Pick the reviewer first, then the implementer.
+      Run relay log in that checkout to inspect delivery and pause reasons.
 
-      If you installed 0.5.0 hooks, disconnect first. In each affected checkout,
-      run relay remove, then relay to install the new hooks. Reopen the chats.
+      To replace 0.5.x hooks, disconnect the old pair and run relay remove
+      in that checkout, then run relay to configure the new hooks.
     EOS
   end
 
@@ -37,8 +38,10 @@ class Relay < Formula
     assert_match "Relay #{version}", shell_output("#{bin}/relay --version")
     assert_match "REVIEWER IMPLEMENTER", shell_output("#{bin}/relay --help")
 
-    # Exercise the installed hook paths without a terminal, Herdr or live agents.
+    # Exercise the installed hook paths without live agents.
     system "git", "init", "-q"
+    assert_match "No Relay events", shell_output("#{bin}/relay log")
+    refute_path_exists testpath/".git/relay-05"
     system opt_libexec/"bin/python", "-I", "-B", "-c", <<~PYTHON
       from pathlib import Path
       from relay.hook_config import configure
