@@ -3,9 +3,9 @@ class Relay < Formula
 
   desc "Link two Codex or Claude Code chats in a Git checkout"
   homepage "https://github.com/umeirelles/relay"
-  url "https://github.com/umeirelles/relay/archive/01a3c6d5f07fa6786cad84896c1cf369cd01fa02.tar.gz"
-  version "0.6.1"
-  sha256 "74c95c211355095e289f66031d3325dda38c91533f8b8bae5c99fb9b4a4d115a"
+  url "https://github.com/umeirelles/relay/archive/e53a689685c33d78e5bea178ee0aa6ac4bbed24c.tar.gz"
+  version "0.6.2"
+  sha256 "855622538168e4944ec45c8a7510759735168186c34d51ecc6a66ad4bfa4e85c"
 
   depends_on "git"
   depends_on "python@3.15"
