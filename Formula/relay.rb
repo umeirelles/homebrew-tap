@@ -3,9 +3,9 @@ class Relay < Formula
 
   desc "Link two Codex or Claude Code chats in a Git checkout"
   homepage "https://github.com/umeirelles/relay"
-  url "https://github.com/umeirelles/relay/archive/5a561671a4f96818f5d3c372b7162211630cd121.tar.gz"
-  version "0.6.0"
-  sha256 "b4c6374b3c6ccc4a74f94538f8312a2d13ea766eac68437108a4aeca2e639cd2"
+  url "https://github.com/umeirelles/relay/archive/01a3c6d5f07fa6786cad84896c1cf369cd01fa02.tar.gz"
+  version "0.6.1"
+  sha256 "74c95c211355095e289f66031d3325dda38c91533f8b8bae5c99fb9b4a4d115a"
 
   depends_on "git"
   depends_on "python@3.15"
@@ -24,8 +24,9 @@ class Relay < Formula
 
   def caveats
     <<~EOS
-      Open two Codex or Claude Code chats at the same Git project root.
-      Run relay in a third terminal. Pick the reviewer first, then the implementer.
+      Run relay at each Git project root to configure local hooks.
+      Open or resume two Codex or Claude Code chats in the same checkout.
+      Pick the reviewer first, then the implementer.
       Run relay log in that checkout to inspect delivery and pause reasons.
 
       To replace 0.5.x hooks, disconnect the old pair and run relay remove

@@ -7,8 +7,8 @@ brew install umeirelles/tap/relay
 relay --version
 ```
 
-Open two Claude Code or Codex chats at the same Git project root. Run
-`relay` in a third terminal and review the local hooks. Choose the
+Install once. Run `relay` at each Git project root to review the local hooks.
+Open or resume two Claude Code or Codex chats there. Choose the
 **reviewer** first, then the **implementer**. Press **y** to connect.
 
 Use `relay log` in another terminal to check deliveries and pauses.
