@@ -4,17 +4,29 @@ Install [Relay](https://github.com/umeirelles/relay) on macOS or Linux.
 
 ```sh
 brew install umeirelles/tap/relay
-relay demo --fast
+relay --version
 ```
 
-The demo runs offline. See the [Relay guide](https://github.com/umeirelles/relay#link-two-open-terminals-preview)
-to connect signed-in Codex and Claude Code sessions.
+Open two Codex or Claude Code chats in Herdr at the same Git project root.
+Run `relay` in a third pane and review the local hook setup. Use **↑/↓**
+and **Enter** to choose the **reviewer first**, then the **implementer**.
+Press **y** to connect. See the [Relay guide](https://github.com/umeirelles/relay#connect-two-chats)
+for setup and controls.
 
-Use the full formula name for upgrades and removal.
+## Upgrade
+
+Disconnect active pairs with **Ctrl+C** in the Relay pane.
 
 ```sh
+brew update
 brew upgrade umeirelles/tap/relay
 ```
 
-Before uninstalling, run `relay hooks remove` in each checkout where you enabled
-hooks. Then run `brew uninstall umeirelles/tap/relay`.
+If you used 0.5.0 hooks, run `relay remove` after upgrading in each affected
+checkout. Run `relay` to install the new hooks, then reopen the chats.
+Removing hooks leaves existing conversation history intact.
+
+## Uninstall
+
+Run `relay remove` in each configured checkout before running
+`brew uninstall umeirelles/tap/relay`.
